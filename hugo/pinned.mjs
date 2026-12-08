@@ -6,7 +6,20 @@ import fs from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 
-const root = path.join(import.meta.dirname, '..');
+/**
+ * The folder of the .hvm to go by: the nearest from the working folder upward,
+ * as nvm finds .nvmrc; else the one above this folder, for the sites that the
+ * Docsy repo builds outside its checkout.
+ */
+function pinFolder() {
+  let dir = process.cwd();
+  while (!fs.existsSync(path.join(dir, '.hvm'))) {
+    const up = path.dirname(dir);
+    if (up === dir) return path.join(import.meta.dirname, '..');
+    dir = up;
+  }
+  return dir;
+}
 
 /**
  * The Hugo version that .hvm pins. Only the version is read: what follows it
@@ -14,7 +27,7 @@ const root = path.join(import.meta.dirname, '..');
  */
 export function pinnedVersion() {
   const version = /^v(\d+\.\d+\.\d+)/.exec(
-    fs.readFileSync(path.join(root, '.hvm'), 'utf8'),
+    fs.readFileSync(path.join(pinFolder(), '.hvm'), 'utf8'),
   )?.[1];
   if (!version) throw new Error('.hvm does not start with a version, vX.Y.Z');
   return version;
@@ -44,7 +57,7 @@ function cachedHugo(version) {
 export function findHugo() {
   const pinned = pinnedVersion();
   const hvm = spawnSync('hvm', ['status', '--printExecPathCached'], {
-    cwd: root,
+    cwd: pinFolder(),
     encoding: 'utf8',
   });
   const fetched = cachedHugo(pinned);

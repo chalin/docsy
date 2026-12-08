@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { fetchBinary } from './pinned.mjs';
+import { fetchBinary, pinnedVersion } from './pinned.mjs';
 
 test('an archive that does not match its checksum is refused', async (t) => {
   const files = {
@@ -33,4 +33,18 @@ test('an archive that does not match its checksum is refused', async (t) => {
     'mismatched archive is refused',
   );
   assert.deepEqual(fs.readdirSync(dir), [], 'folder is left empty');
+});
+
+test('the pin is the nearest .hvm from the working folder upward', (t) => {
+  const dir = fs.mkdtempSync(path.join(tmpdir(), 'pinned-test-'));
+  const cwd = process.cwd();
+  t.after(() => {
+    process.chdir(cwd);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  fs.writeFileSync(path.join(dir, '.hvm'), 'v1.2.3\n');
+  fs.mkdirSync(path.join(dir, 'a/b'), { recursive: true });
+  process.chdir(path.join(dir, 'a/b'));
+
+  assert.equal(pinnedVersion(), '1.2.3', 'pin is read from two folders up');
 });
