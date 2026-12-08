@@ -9,6 +9,8 @@
     "gen-favicons": "theme/scripts/gen-favicons/cli.mjs"
   },
   "files": [
+    "hugo",
+    "!hugo/*.test.mjs",
     "theme",
     "!theme/LICENSE",
     "!theme/images",
