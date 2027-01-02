@@ -57,6 +57,21 @@ graph LR;
 Alice -> Bob: hello
 \`\`\`
 `,
+  // For the ToC's active entry: several headings in view at once, IDs that
+  // aren't valid CSS selectors, and last sections too short to reach the top.
+  'content/docs/toc.md':
+    '---\ntitle: ToC\n---\n\n' +
+    [
+      ['Overview', 1],
+      ['Install', 1],
+      ['2026 results', 1],
+      ['日本語', 1],
+      ['Long section', 40],
+      ['See also', 1],
+      ['Feedback', 1],
+    ]
+      .map(([title, n]) => `## ${title}\n\n${'A paragraph.\n\n'.repeat(n)}`)
+      .join(''),
 };
 
 // The crowded main menu overflows the mobile navbar, arming base.js's
@@ -268,6 +283,46 @@ test('js behavior: a markmap code block renders as an SVG mind map', async () =>
     });
     const svg = await page.waitForSelector('.markmap svg', { timeout: 15000 });
     assert.ok(svg, 'markmap SVG is in the DOM');
+    assert.deepEqual(pageErrors, [], 'probe ran without page errors');
+  } finally {
+    await page.close();
+  }
+});
+
+test('js behavior: a click on a ToC entry marks that entry alone', async () => {
+  const { page, pageErrors } = await newProbePage();
+  try {
+    await page.setViewport({ width: 1280, height: 800 }); // wide enough for the ToC
+    // Jump to headings, rather than scroll smoothly.
+    await page.emulateMediaFeatures([
+      { name: 'prefers-reduced-motion', value: 'reduce' },
+    ]);
+    await page.goto(`${servers.features.origin}/docs/toc/`, {
+      waitUntil: 'networkidle0',
+    });
+    const clicked = [];
+    const marked = [];
+    for (const entry of await page.$$('#TableOfContents a')) {
+      await entry.click();
+      clicked.push(await entry.evaluate((a) => a.textContent));
+      marked.push(
+        await page.evaluate(async () => {
+          // The scroll event fires with the next frame.
+          for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame);
+          return [...document.querySelectorAll('#TableOfContents a')]
+            .filter((a) => a.matches('.active, [aria-current]'))
+            .map((a) => a.textContent)
+            .join();
+        }),
+      );
+    }
+    assert.equal(clicked.length, 7, 'every section has a ToC entry');
+    assert.deepEqual(marked, clicked, 'each clicked entry is the one marked');
+    assert.equal(
+      await page.$$eval('.active[aria-current="true"]', (a) => a.length),
+      1,
+      'marked entry has the class and aria-current',
+    );
     assert.deepEqual(pageErrors, [], 'probe ran without page errors');
   } finally {
     await page.close();

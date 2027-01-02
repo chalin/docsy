@@ -15,7 +15,7 @@
   {{ $jsArray = $jsArray | append (resources.Get "js/dark-mode.js") -}}
 {{ end -}}
 
-{{ if not (.Param "ui.scrollSpy.disable") -}}
+{{ if not (.Site.Param "ui.scrollSpy.disable") -}}
   {{ $jsArray = $jsArray | append (resources.Get "js/toc-active-entry.js") -}}
 {{ end -}}
 
