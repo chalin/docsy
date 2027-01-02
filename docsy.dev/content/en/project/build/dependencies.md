@@ -36,8 +36,8 @@ Settings rationale:
   - Bootstrap and Font Awesome are updated deliberately via
     `npm run update:theme-dep -- PKG X.Y.Z` (declared dependencies only, exact
     stable versions; the chain restores `theme/node_modules`, which a
-    workspace-targeted install prunes, and ends with the ScrollSpy-patch
-    reminder).
+    workspace-targeted install prunes, and ends with a reminder to refresh the
+    Sass variables copied from Bootstrap).
   - Renovate skips npm `overrides`: maintainers raise or retire these [reviewed
     security floors][] (`REVIEWED_OVERRIDES`).
 - `customManagers`: the custom manager updates the

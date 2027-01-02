@@ -54,7 +54,7 @@ Comparisons are bit-exact (pixelmatch threshold 0); same-platform rendering of
 the fixture is engineered deterministic (see `lib/harness.mjs`). If CI ever
 shows antialiasing flake, loosen deliberately and note it here.
 
-Shots are static page loads: JS-driven states (an open dropdown, scrollspy's
-active TOC item) are never pinned. A migration touching a class that Bootstrap's
-JS selects on (`.dropdown-menu` and kin) must add an interaction shot
-(`page.click` before the screenshot) alongside the swap.
+Shots are static page loads: JS-driven states (an open dropdown, the TOC entry
+marked after a scroll) are never pinned. A migration touching a class that
+Bootstrap's JS selects on (`.dropdown-menu` and kin) must add an interaction
+shot (`page.click` before the screenshot) alongside the swap.

@@ -1274,6 +1274,11 @@
     "when": "2026-12-22T21:51:50Z",
     "via": "lychee",
   },
+  "https://github.com/docsy/docsy/blob/v0.19.0/docsy.dev/content/en/project/implementation/scrollspy-patch.md": {
+    "result": 200,
+    "when": "2027-01-02T01:42:29Z",
+    "via": "lychee",
+  },
   "https://github.com/docsy/docsy/blob/v0.7.0/assets/scss/main.scss": {
     "result": 200,
     "when": "2026-12-03T02:39:20Z",
@@ -1652,6 +1657,11 @@
   "https://github.com/docsy/docsy/issues/2413": {
     "result": 200,
     "when": "2026-12-07T04:27:10Z",
+    "via": "lychee",
+  },
+  "https://github.com/docsy/docsy/issues/2417": {
+    "result": 200,
+    "when": "2027-01-02T01:42:29Z",
     "via": "lychee",
   },
   "https://github.com/docsy/docsy/issues/2431": {

@@ -1,7 +1,8 @@
 {{/*
 
-  Always render the td-toc element. ScrollSpy is counting on it to exist,
-  even if it's empty.
+  Always render the td-toc element, even if it's empty: a site's own base
+  layout can still target it with Bootstrap's ScrollSpy, which scans the whole
+  page when its target is missing (#2328).
 
   cSpell:ignore notoc
 */ -}}
