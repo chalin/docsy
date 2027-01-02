@@ -168,7 +168,10 @@ history since 0.19.0][].
 
 [**Breaking changes**](#breaking-change):
 
-- ...
+- **[Active TOC entry][ug-toc-tracking]**: replaced Bootstrap's ScrollSpy. A
+  site that overrides `docs/baseof.html` or `blog/baseof.html` has to remove the
+  ScrollSpy attributes, or the call of `td/scrollspy-attr.txt`, from its copy
+  ([#2417][]).
 
 **New**:
 
@@ -176,7 +179,12 @@ history since 0.19.0][].
 
 **Other changes**:
 
-- ...
+- Fixed the TOC highlighting the wrong entry, or none, after a click or a
+  scroll. It also keeps the [highlighted entry][ug-toc-tracking] in view, and
+  exposes it to screen readers ([#2417][]).
+- **`ui.scrollSpy`**: fixed `disable`, which turns off the highlighting for the
+  whole site, and removed `rootMargin`; neither had an effect since 0.15.0
+  ([#2417][]).
 
 [**Experimental**](#experimental):
 
@@ -184,11 +192,14 @@ history since 0.19.0][].
 
 **For maintainers**:
 
-- ...
+- Removed the runtime patch of Bootstrap's ScrollSpy, and its scripts: Bootstrap
+  updates no longer have to check it ([#2417][]).
 
+[#2417]: https://github.com/docsy/docsy/issues/2417
 [0.20.0]: https://github.com/docsy/docsy/releases/latest?FIXME=v0.20.0
 [git history since 0.19.0]:
   https://github.com/docsy/docsy/compare/v0.19.0...main
+[ug-toc-tracking]: /docs/content/navigation/#toc-entry-tracking
 
 ## v0.19.0 {#v0.19.0}
 

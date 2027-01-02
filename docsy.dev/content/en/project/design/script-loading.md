@@ -21,7 +21,7 @@ integrations onto the [plugin loop](#plugin-loop):
 - **Static theme scripts**, emitted as plain script tags: `deflate.js`
   (PlantUML), `prism.js`.
 - **The main bundle**: Bootstrap plus the theme's core and feature scripts
-  (search, PlantUML, draw.io; dark mode and ScrollSpy when enabled),
+  (search, PlantUML, draw.io; dark mode and TOC tracking when enabled),
   concatenated into `main.js` (`scripts/main-bundle.html`), minified and
   fingerprinted in production. A site param picks which search script is
   bundled, `search.js` or `offline-search.js`.
@@ -37,7 +37,7 @@ Gating lives at two levels. The dispatcher gates PlantUML (site param) and KaTeX
 (`.Page.Store` flag); the Mermaid and MarkMap plugin shims carry the same
 page-flag pattern (`hasmermaid`, `hasMarkmap`), while the remaining sub-partials
 gate internally (Algolia search configuration, Prism, search bundle choice, dark
-mode, ScrollSpy). Tab persistence ships ungated ([why](#gating-decisions)).
+mode, TOC tracking). Tab persistence ships ungated ([why](#gating-decisions)).
 
 ## The dispatcher as a seam
 

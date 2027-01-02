@@ -390,79 +390,52 @@ toc_top_of_page = "Haut de la page"
 
 For details, see [Internationalization bundles][].
 
-### Active TOC entry tracking with ScrollSpy {#toc-entry-tracking}
+### Active TOC entry tracking {#toc-entry-tracking}
 
-Docsy highlights the active heading in the TOC sidebar using Bootstrap
-[ScrollSpy][]. ScrollSpy uses `.td-toc` (mentioned in the previous section) as
-`data-bs-target` selector to target the TOC container when tracking active
-headings.
+As readers scroll through a page or follow its links, Docsy highlights the TOC
+entry of the section that they are reading. When the TOC is too long for the
+window, Docsy scrolls it to keep that entry in view.
 
-By default, headings become active when they reach 10% from the top of the
-viewport (configured via `rootMargin`).
+An entry is highlighted once its heading reaches the top of the window, just
+below the navbar. The last sections of a page can be too short to get there, so
+at the end of the page Docsy highlights the last entry, or the one that the
+reader just followed.
 
-- To disable ScrollSpy for a specific page, set `ui.scrollSpy.disable: true` in
-  that page's front matter. To disable for all pages in a section, [cascade][]
-  the setting in the front matter of the section's index page.
-- To globally adjust when headings become active, set `ui.scrollSpy.rootMargin`
-  in your site configuration. The default is `0px 0px -10%`. Use a larger
-  negative percentage (e.g., `-20%`) to activate headings earlier, or a smaller
-  one (e.g., `-5%`) to activate them later.
+To turn off tracking for your site, set `ui.scrollSpy.disable`:
 
-  {{< tabpane text=true persist=lang >}}
-  {{< tab header="Configuration file:" disabled=true />}}
-  {{% tab header="hugo.toml" lang="toml" %}}
+{{< tabpane text=true persist=lang >}}
+{{< tab header="Configuration file:" disabled=true />}}
+{{% tab header="hugo.toml" lang="toml" %}}
 
-  ```toml
-  [params.ui.scrollSpy]
-  rootMargin = "0px 0px -15%"
-  ```
+```toml
+[params.ui.scrollSpy]
+disable = true
+```
 
-  {{% /tab %}} {{% tab header="hugo.yaml" lang="yaml" %}}
+{{% /tab %}} {{% tab header="hugo.yaml" lang="yaml" %}}
 
-  ```yaml
-  params:
-    ui:
-      scrollSpy:
-        rootMargin: 0px 0px -15%
-  ```
+```yaml
+params:
+  ui:
+    scrollSpy:
+      disable: true
+```
 
-  {{% /tab %}} {{% tab header="hugo.json" lang="json" %}}
+{{% /tab %}} {{% tab header="hugo.json" lang="json" %}}
 
-  ```json
-  {
-    "params": {
-      "ui": {
-        "scrollSpy": {
-          "rootMargin": "0px 0px -15%"
-        }
+```json
+{
+  "params": {
+    "ui": {
+      "scrollSpy": {
+        "disable": true
       }
     }
   }
-  ```
+}
+```
 
-  {{% /tab %}} {{< /tabpane >}}
-
-> [!INFO] Smooth scrolling issue
->
-> We previously enabled ScrollSpy's smooth scrolling, but it interfered with
-> hash updates in the browser URL and in-page navigation, so it is disabled by
-> default. For details see PR [#2291][].
-
-#### Advanced ScrollSpy customization
-
-For advanced customization, such as adjusting `threshold`, override
-[layouts/_partials/td/scrollspy-attr.txt][]. For ScrollSpy configuration
-details, see [ScrollSpy][].
-
-> [!NOTE]
->
-> ScrollSpy determines the active TOC entry using the browser's
-> [IntersectionObserver API][], including its configurable [rootMargin][].
-> Because of how these thresholds work, there can be brief moments while a user
-> is scrolling when **no** heading is highlighted, especially when headings are
-> close together or when the active region is small. For more details, see
-> [ScrollSpy options][ss-opt] and the discussion in [Bootstrap issue
-> #34958][bs-34958].
+{{% /tab %}} {{< /tabpane >}}
 
 ## Breadcrumb navigation
 
@@ -661,16 +634,13 @@ For details, see [scroll styles][].
     If the target is already visible, the page might not scroll.
 
 <!-- prettier-ignore-start -->
-[#2291]: https://github.com/docsy/docsy/pull/2291
 [#51940]: https://discourse.gohugo.io/t/can-hugo-include-shortcode-headings-in-toc/51940
 [#55399]: https://discourse.gohugo.io/t/tableofcontents-doesnt-render-headings-correctly-that-contains-shortcode/55399
 [`docs` page]: /docs/content/adding-content/#content-sections-and-templates
 [agent-support]: /docs/content/agent-support/
 [breadcrumb dividers]: https://getbootstrap.com/docs/5.3/components/breadcrumb/#dividers
 [Breadcrumb navigation]: https://en.wikipedia.org/wiki/Breadcrumb_navigation
-[bs-34958]: https://github.com/twbs/bootstrap/issues/34958
 [build-list]: https://gohugo.io/content-management/build-options/#list
-[cascade]: https://gohugo.io/content-management/front-matter/#cascade-1
 [configuration file]: https://gohugo.io/configuration/introduction/#configuration-file
 [Configure front matter]: https://gohugo.io/configuration/front-matter/#settings
 [default sort order]: https://gohugo.io/quick-reference/glossary/#default-sort-order
@@ -683,9 +653,7 @@ For details, see [scroll styles][].
 [hook]: https://gohugo.io/templates/render-hooks/
 [icons]: /docs/content/iconsimages/#use-icons
 [Internationalization bundles]: /docs/language/#internationalization-bundles
-[IntersectionObserver API]: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
 [layouts/_partials/td/render-heading.html]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/render-heading.html
-[layouts/_partials/td/scrollspy-attr.txt]: https://github.com/docsy/docsy/blob/main/theme/layouts/_partials/td/scrollspy-attr.txt
 [Light/dark mode menu]: /docs/content/lookandfeel/#lightdark-mode-menu
 [lmv]: /blog/2025/0.13.0/#language-menu-visibility
 [Markdown attributes]: https://gohugo.io/content-management/markdown-attributes/
@@ -696,12 +664,9 @@ For details, see [scroll styles][].
 [menus]: https://gohugo.io/content-management/menus/
 [Multi-language support]: /docs/language/
 [multilingual]: https://gohugo.io/content-management/multilingual/
-[rootmargin]: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/rootMargin
 [scroll styles]: https://github.com/docsy/docsy/blob/main/theme/assets/scss/td/_scroll.scss
-[ScrollSpy]: https://getbootstrap.com/docs/5.3/components/scrollspy/
 [semantic classes]: /docs/content/lookandfeel/#semantic-classes
 [shared-chrome]: /docs/deployment/chrome/
-[ss-opt]: https://getbootstrap.com/docs/5.3/components/scrollspy/#options
 [style overrides]: /docs/content/lookandfeel/#project-style-files
 [TableOfContents]: https://gohugo.io/methods/page/tableofcontents/
 <!-- prettier-ignore-end -->
