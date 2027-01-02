@@ -4,6 +4,7 @@ description:
   Code-level structure, Hugo/Docsy templates, SCSS/JS customizations, and
   internal shims
 weight: 100
+aliases: [/project/implementation/scrollspy-patch/]
 no_list: true
 ---
 
